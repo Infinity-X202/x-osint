@@ -1,0 +1,5 @@
+# Only needed to run the complete test suite.
+-r requirements.txt
+stix2>=3.0       # validates the STIX bundles the tool writes
+pypdf>=5.0       # reads generated PDF reports back
+pip-audit>=2.7   # dependency vulnerability audit

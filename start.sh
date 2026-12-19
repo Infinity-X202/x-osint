@@ -1,14 +1,33 @@
 #!/usr/bin/env bash
+# X OSINT PRO - launcher. Installs itself on first run, then opens the console.
+#   bash start.sh            interactive console
+#   bash start.sh --help     command line usage
 set -eu
-cd -- "$(dirname -- "$0")"
-if ! command -v python3 >/dev/null; then
-  echo 'Install Python: sudo apt install python3 python3-venv'; exit 1
+
+SOURCE="${BASH_SOURCE[0]}"
+while [ -L "$SOURCE" ]; do  # allow start.sh to be symlinked from a bin directory
+  DIR="$(cd -P -- "$(dirname -- "$SOURCE")" && pwd)"
+  SOURCE="$(readlink "$SOURCE")"
+  case "$SOURCE" in /*) ;; *) SOURCE="$DIR/$SOURCE" ;; esac
+done
+ROOT="$(cd -P -- "$(dirname -- "$SOURCE")" && pwd)"
+VENV="$ROOT/.venv"
+
+venv_python() {
+  if [ -x "$VENV/bin/python" ]; then echo "$VENV/bin/python"
+  elif [ -x "$VENV/Scripts/python.exe" ]; then echo "$VENV/Scripts/python.exe"
+  fi
+}
+
+PY="$(venv_python)"
+if [ -z "$PY" ] || [ ! -f "$VENV/.xosint-requirements" ] ||
+   [ "$(cksum < "$ROOT/requirements.txt")" != "$(cat "$VENV/.xosint-requirements")" ]; then
+  echo "X OSINT PRO: preparing the environment (first launch or updated dependencies) ..." >&2
+  bash "$ROOT/install.sh" >&2
+  PY="$(venv_python)"
 fi
-if [ ! -x .venv/bin/python ]; then
-  python3 -m venv .venv || { echo 'Install venv: sudo apt install python3-venv'; exit 1; }
-fi
-if ! .venv/bin/python -c 'import rich, requests, dns.resolver, phonenumbers' >/dev/null 2>&1; then
-  echo 'X OSINT: installing dependencies (first launch requires internet)...'
-  .venv/bin/python -m pip install -r requirements.txt
-fi
-exec .venv/bin/python x_osint.py "$@"
+
+# The working directory is left alone so relative file paths given by the operator keep working.
+export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
+case "$PY" in *.exe) export PYTHONPATH="$ROOT" PYTHONUTF8=1 ;; esac
+exec "$PY" -m xosint "$@"

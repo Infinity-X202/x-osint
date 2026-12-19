@@ -1,239 +1,102 @@
-# X OSINT v1.2
+# X OSINT PRO — BEAST EDITION
 
-**A fast, menu-driven OSINT console for authorized security research.**
+**Created by INFINITY X BEAST** · version 2.0.0
 
-X OSINT turns public intelligence into a clean terminal workflow: email and DNS checks, domain and IP context, SSL visibility, file hashing, and local investigation history — all from one Kali-ready interface.
+One terminal console for open-source intelligence: give it an email, username, phone number, domain, IP, URL, hash or file, and it works out what the input is, runs every module that applies in parallel, and shows what it found — with the source, a confidence score and an honest status for every line.
 
-Created by **INFINITY X BEAST**.
+![X OSINT PRO main menu](assets/demo-interface.svg)
 
-![X OSINT terminal interface](assets/demo-interface.png)
-
----
-
-## Why X OSINT
-
-- **One console, fifteen modules.** Launch the tool, pick a number, get structured JSON.
-- **Built for Kali and Linux.** First launch creates a local virtualenv and installs dependencies automatically.
-- **Authorized by design.** Sensitive checks ask for ownership or explicit permission before they run.
-- **Local-first results.** Save findings on disk, review history, and export a JSON report when you need it.
-- **No root required.** Run it as a normal user after extracting the project.
-
-Use X OSINT only on targets you own or are explicitly authorized to assess.
-
----
-
-## Interface demo
-
-```text
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ X OSINT                                                                      │
-│ CREATED BY INFINITY X BEAST                                                  │
-│ Authorized security research | v1.2                                          │
-└──────────────────────────────────────────────────────────────────────────────┘
- [01]  Email Intelligence
- [02]  Username Intelligence
- [03]  Global Phone Intelligence
- [04]  Domain Intelligence
- [05]  IP Intelligence
- [06]  DNS & MX Analysis
- [07]  Website Security Analysis
- [08]  SSL Certificate Intelligence
- [09]  Subdomain Intelligence
- [10]  File Metadata Analysis
- [11]  Threat Indicator Analysis
- [12]  Platform Database
- [13]  Investigation History
- [14]  Export Reports
- [15]  System Diagnostics
- [00]  Exit
-X OSINT > Select module:
-```
-
-Example output from **IP Intelligence**:
-
-```json
-{
-  "version": 4,
-  "global": true,
-  "private": false,
-  "loopback": false,
-  "reverse_pointer": "8.8.8.8.in-addr.arpa",
-  "PTR": [
-    "dns.google."
-  ]
-}
-```
-
-Example output from **Platform Database**:
-
-```json
-{
-  "entries": 8,
-  "platforms": [
-    "GitHub",
-    "GitLab",
-    "Codeberg",
-    "Dev.to",
-    "Docker Hub",
-    "Hugging Face",
-    "PyPI",
-    "npm"
-  ],
-  "note": "Manual links for authorized self-audit; no bulk account enumeration"
-}
-```
-
----
-
-## Modules
-
-| # | Module | What it does |
-|---|---|---|
-| 01 | Email Intelligence | Validates email syntax and inspects public MX, SPF, TXT, and DMARC records. Mailbox existence is not verified. |
-| 02 | Username Intelligence | Builds manual review links for an authorized username. Links are candidates only. |
-| 03 | Global Phone Intelligence | Returns numbering-plan metadata such as region, carrier label, and time zones. This is not live location or owner identity. |
-| 04 | Domain Intelligence | Pulls public RDAP registration context for a domain. |
-| 05 | IP Intelligence | Classifies an IP address and looks up reverse DNS for global addresses. |
-| 06 | DNS & MX Analysis | Collects A, AAAA, MX, NS, TXT, CAA, SOA, DS, and DNSKEY records. |
-| 07 | Website Security Analysis | Observes selected HTTPS security headers after authorization. Missing headers are observations, not confirmed vulnerabilities. |
-| 08 | SSL Certificate Intelligence | Reads the TLS protocol, cipher, certificate, and remaining validity. |
-| 09 | Subdomain Intelligence | Inspects A, AAAA, and CNAME records for a known subdomain. |
-| 10 | File Metadata Analysis | Hashes a local file with SHA-256, SHA-512, and BLAKE2b. |
-| 11 | Threat Indicator Analysis | Performs offline URL or host heuristics, such as embedded credentials or punycode. |
-| 12 | Platform Database | Lists the built-in platform catalog used for manual review. |
-| 13 | Investigation History | Shows locally saved module results. |
-| 14 | Export Reports | Writes a timestamped JSON report of saved history. |
-| 15 | System Diagnostics | Reports Python version, working directory, and dependency status. |
-
----
-
-## Requirements
-
-- Kali Linux, Debian, Ubuntu, or another Linux environment with Bash
-- Python 3 with `venv`
-- Internet access on first launch
-
-Install Python tooling on Kali or Debian:
-
-```bash
-sudo apt update
-sudo apt install python3 python3-venv
-```
-
----
+> For authorized security research only. Checks that contact a target directly run only after you confirm that you own it or have explicit permission to assess it.
 
 ## Quick start
-
-Clone the repository:
 
 ```bash
 git clone https://github.com/Infinity-X202/x-osint.git
 cd x-osint
-```
-
-Or extract the release ZIP, then enter the project directory.
-
-Launch the console:
-
-```bash
 bash start.sh
 ```
 
-On first launch, `start.sh` will:
+That is the only command you need. The first launch creates a private Python environment in `.venv`, installs the dependencies and opens the console. No root is required. You need Python 3.11 or newer; on a fresh Kali or Debian system, `sudo apt install python3 python3-venv` provides it.
 
-1. Create a local `.venv`
-2. Install dependencies from `requirements.txt`
-3. Start the X OSINT menu
+## What it does
 
-Then select a module number, review the JSON result, and choose whether to save it locally.
+| # | Module | Input | What you get |
+|---|--------|-------|--------------|
+| 01 | Automatic Deep Intelligence | anything | Detects the input type and runs every module that applies |
+| 02 | Email Intelligence | email | Syntax, MX, SPF, DMARC, DKIM (known selectors), MTA-STS, TLS-RPT, mail security grade |
+| 03 | Username Intelligence | username | Public profile check across a catalog of 4,399 platforms, each hit re-tested with a control username |
+| 04 | Global Phone Intelligence | phone | Validity, country, region, number type, original carrier, time zones, formats |
+| 05 | Domain Intelligence | domain | Registration data over RDAP: registrar, dates, status, name servers |
+| 06 | IP Intelligence | IPv4 / IPv6 | Address class, reverse DNS, ASN and network owner, optional reputation and exposure |
+| 07 | DNS & Mail Security | domain | Records, DNSSEC, CAA, wildcard detection, mail authentication review |
+| 08 | Website Security Analysis | URL | Security headers, cookies, CSP review, technology fingerprint, security.txt (non-destructive) |
+| 09 | SSL Certificate Intelligence | domain | Trust, expiry, issuer, chain, hostname match, key strength, TLS versions |
+| 10 | Subdomain Intelligence | domain | Passive discovery from certificate transparency and optional sources, DNS-validated |
+| 11 | File Intelligence | file path | Hashes, real type vs extension, entropy, metadata, YARA matches, integrity baseline |
+| 12 | Threat Indicator Analysis | IP, domain, URL, hash, CVE | Reputation from configured sources, TAXII feeds, STIX 2.1 export |
 
-Exit the tool with:
+Every finding carries one of four statuses, and the tool never fills a gap with a guess:
 
-```text
-00
-```
+| Status | Meaning |
+|--------|---------|
+| **confirmed** | Observed directly or stated by an authoritative source |
+| **unverified** | A candidate or heuristic that was not independently checked |
+| **unavailable** | Could not be obtained: no API key, not authorized, or not supported |
+| **failed** | The query was attempted and returned an error |
 
----
+![Results view](assets/demo-results.svg)
 
 ## Commands
 
-Start X OSINT:
+```bash
+bash start.sh                                   # interactive console
+bash start.sh scan example.org                  # analyse one target
+bash start.sh scan example.org --authorized     # include active checks (your own or permitted targets only)
+bash start.sh scan +390212345678 --format html,pdf
+bash start.sh scan suspicious.bin --type file --format json,stix
+bash start.sh history                           # saved investigations
+bash start.sh report XO-20261219-101500-a1b2c3 --format html,json,csv,pdf,stix
+bash start.sh providers                         # API provider status
+bash start.sh set-key virustotal                # store an API key (prompted, never echoed)
+bash start.sh config language it                # en, it or ur (Roman Urdu)
+bash start.sh catalog --search github           # search the platform catalog
+bash start.sh doctor                            # system diagnostics
+bash start.sh --help
+```
+
+Optional extras:
 
 ```bash
-bash start.sh
+bash install.sh --optional    # YARA engine, image metadata, OS keyring
+bash install.sh --global      # adds an `x-osint` command to ~/.local/bin
+bash update.sh                # pull the latest version and refresh dependencies
+bash uninstall.sh             # remove the environment; add --purge-data to delete your data too
 ```
 
-Run the test suite after installation:
+## API keys are optional
 
-```bash
-.venv/bin/python -m unittest -v
-```
+The tool is useful with no keys at all. Adding keys for VirusTotal, Shodan, Censys, AbuseIPDB, AlienVault OTX, GreyNoise, IPinfo, SecurityTrails, urlscan.io or abuse.ch unlocks reputation, exposure and extra subdomain sources. Configure them from menu **16** or with `set-key`. Keys are never written to logs, reports or the source tree.
 
-Run the tool directly with the project virtualenv:
+## Reports
 
-```bash
-.venv/bin/python x_osint.py
-```
+HTML (self-contained, searchable, expandable evidence), JSON, CSV, PDF and STIX 2.1. Each report has an investigation ID, executive summary, findings with evidence, sources, timestamps, confidence scores, security observations and remediation advice.
 
-Install dependencies manually if needed:
+## What it does not do
 
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-```
+- It does not identify who owns a phone number and does not locate a phone. Phone data describes the number range, not the subscriber.
+- It does not log in to, bypass or scrape behind the authentication of any platform.
+- It does not exploit anything. Website and TLS checks are ordinary requests and handshakes.
+- It has been tested on Windows under Git Bash, not yet on Kali Linux itself. See [known limitations](docs/KNOWN_LIMITATIONS.md).
 
----
+## Documentation
 
-## Typical workflow
-
-1. Start the console with `bash start.sh`.
-2. Choose a module, for example `06` for DNS analysis or `08` for SSL certificate intelligence.
-3. Enter the authorized target when prompted.
-4. Review the JSON output in the terminal.
-5. Save the result locally if you want it in history.
-6. Use **Export Reports** to write a JSON file you can archive or share with your team.
-
-History is stored in `history.jsonl`. Exported reports are saved as `report-YYYYMMDD-HHMMSS.json`.
-
----
-
-## Project layout
-
-```text
-x-osint/
-├── x_osint.py          # Main CLI application
-├── start.sh            # Kali/Linux launcher
-├── requirements.txt    # Python dependencies
-├── platforms.json      # Manual username review catalog
-├── test_osint.py       # Unit tests
-├── TESTS.txt           # Last recorded test run
-├── assets/
-│   └── demo-interface.png
-└── README.md
-```
-
----
-
-## Notes
-
-- Username links are manual candidates. Account existence and identity are not verified.
-- Phone results are numbering-plan metadata, not a live location lookup.
-- Website header findings are contextual observations.
-- Network tests in `TESTS.txt` use mocks, not live third-party services.
-- Keep generated history and reports private if they contain investigation data.
-
----
+- [User guide](docs/USER_GUIDE.md)
+- [Technical documentation](docs/TECHNICAL.md)
+- [Test results](docs/TEST_RESULTS.md)
+- [Known limitations](docs/KNOWN_LIMITATIONS.md)
+- [Third-party components and licences](THIRD_PARTY_LICENSES.md)
+- [Commercial licensing assessment](docs/COMMERCIAL_LICENSING.md)
 
 ## Legal
 
-X OSINT is provided for authorized security research, education, and defensive review.
-
-You are responsible for complying with applicable laws and for obtaining permission before assessing any system, domain, account, or network you do not own.
-
----
-
-## Author
-
-**INFINITY X BEAST**
-
-GitHub: [Infinity-X202](https://github.com/Infinity-X202)
+Use this tool only on systems, accounts and data you own or are explicitly authorized to assess, and in line with the law where you are and the terms of the services you query. The authors accept no liability for misuse.

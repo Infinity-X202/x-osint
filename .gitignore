@@ -1,6 +1,9 @@
 .venv/
 __pycache__/
 *.py[cod]
+.pytest_cache/
 history.jsonl
 report-*.json
+dist/
+*.zip
 .DS_Store

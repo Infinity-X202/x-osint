@@ -1,0 +1,6 @@
+# Optional features, installed by: bash install.sh --optional
+# Each line is tried on its own; a package with no build for your system is skipped.
+yara-x>=1.0        # YARA scanning in File Intelligence (preferred engine)
+yara-python>=4.5   # YARA scanning fallback, used when yara-x is absent
+Pillow>=10.4       # image metadata (EXIF) when exiftool is not installed
+keyring>=25        # store API keys in the operating system keyring

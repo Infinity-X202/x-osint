@@ -1,4 +1,9 @@
-rich
-requests
-dnspython
-phonenumbers
+# X OSINT PRO - required packages (all permissively licensed; see THIRD_PARTY_LICENSES.md)
+rich>=13.7
+textual>=0.86
+requests>=2.32.4
+certifi>=2024.7.4
+dnspython>=2.6.1
+phonenumbers>=8.13
+cryptography>=43
+reportlab>=4.2
