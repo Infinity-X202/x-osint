@@ -1,0 +1,20 @@
+test_catalog (test_osint.Tests.test_catalog) ... ok
+test_diag (test_osint.Tests.test_diag) ... ok
+test_dns (test_osint.Tests.test_dns) ... ok
+test_email (test_osint.Tests.test_email) ... ok
+test_export (test_osint.Tests.test_export) ... ok
+test_file (test_osint.Tests.test_file) ... ok
+test_history (test_osint.Tests.test_history) ... ok
+test_indicator (test_osint.Tests.test_indicator) ... ok
+test_ip (test_osint.Tests.test_ip) ... ok
+test_phone (test_osint.Tests.test_phone) ... skipped 'phonenumbers unavailable'
+test_rdap (test_osint.Tests.test_rdap) ... ok
+test_subdomain (test_osint.Tests.test_subdomain) ... ok
+test_tls (test_osint.Tests.test_tls) ... ok
+test_username (test_osint.Tests.test_username) ... ok
+test_web (test_osint.Tests.test_web) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.013s
+
+OK (skipped=1)

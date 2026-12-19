@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.py[cod]
+history.jsonl
+report-*.json
+.DS_Store
